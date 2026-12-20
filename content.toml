@@ -1,0 +1,625 @@
+# Text for every page of the site. build.py reads this file on every build.
+# Words in {braces} are filled in from metrics() in lib.py, so they stay correct when the
+# files in data/ change. Use a {name} for any number the data can give.
+# [text](#anchor) links to a part of the home page, [text](page) to another page of the
+# site by its folder, and [text](#ref-key) to an entry under [[references]].
+# **words** are bold and *words* are italic.
+
+[site]
+# The site's name, in the header, the browser tab, and the footer
+name = "Do New AISIs Follow the UK Model?"
+version = "Version 1"
+data_as_of = "October 31, 2026"
+
+[disclosure]
+# The statement of how AI was used, shown on the Data page under "How AI was used".
+text = """
+I built this dataset with AI assistance and checked every quote against its full source.
+
+- An AI research agent collected the activity records using a fixed search protocol.
+- I extracted the mandate passages verbatim from founding, legal, and budget documents.
+- Claude proposed function codes for the mandate passages, and I checked them. The collecting agent coded activity records with the same definitions. A second coder has not yet checked the codes.
+- Claude assigned risk and target codes using the MIT AI Risk Repository definitions.
+- Framing and citation codes come from the text patterns listed in `codes.csv`.
+- Translations of non-English quotes are marked with who made them. {n_translations_ai} are machine translations made with AI, and {n_translations_official} are official translations. A human translator has not yet checked them.
+"""
+
+[footer]
+# The APA citation for the website, printed at the foot of every page. The citation for
+# the dataset is the cite key under [data].
+cite_lead = "Cite this website as"
+cite = "Dagohoy, J. L. A. ({data_year}). *Do new AI safety institutes (AISIs) follow the UK model?* (Version {version_number}). https://ramennaut.github.io/aisi-uk-model/"
+
+# ---------------------------------------------------------------- top of the home page
+# Title, mentor line, research question, and short answer.
+
+[story]
+title = "Do New AI Safety Institutes (AISIs) Follow the UK Model?"
+mentor = "Mentored by Chris Schmitz for SPAR, Fall 2026"
+
+[intro]
+question = "Do later AI safety units follow the UK model? The UK model is a technical unit that has no powers over developers and conducts pre-release testing."
+answer_lead = "Later units mostly share the UK AI Security Institute's (UK AISI) mandate, but only the US Center for Advancing Innovation and Standards for Super Intelligence (CAISSI) also shares its documented pre-release testing."
+answer = "{eval_units_phrase_cap} units are mandated to evaluate models. In public sources up to {data_as_of}, only {prerelease_primary_units} have primary records of pre-release testing."
+how = "Scroll to read, and click any mark for the quote and source behind it."
+
+# Two numbered lists under the answer. The second list continues the first list's numbering.
+[[intro.lists]]
+title = "Later units share the UK AISI's mandate but not its pre-release testing"
+items = [
+  "I define the UK model by three features of the UK AISI: (i) it is a technical unit that evaluates models, (ii) it holds no legal powers over AI labs, and (iii) it conducts pre-release testing of labs' models.",
+  "Like the UK AISI, most later units evaluate models and hold no legal powers over AI labs. However, of all units investigated, only the Center for Advancing Innovation and Standards for Super Intelligence (CAISSI) from the US conducts pre-release testing.",
+  "A unit without legal powers can conduct pre-release testing only if the lab grants access. The UK AISI's founding document says its evaluations depend on this access ([Department for Science, Innovation and Technology, 2023](#ref-dsit-2023)), and Anthropic describes its agreements with the UK AISI and CAISSI as voluntary ([Anthropic, 2025](#ref-anthropic-2025)).",
+]
+
+[[intro.lists]]
+title = "No single founding condition explains why later units lack pre-release testing"
+items = [
+  "This study tests three conditions the UK AISI had at its founding, namely (a) founding early, (b) signing developer agreements, and (c) belonging to a Five Eyes country (the intelligence alliance of Australia, Canada, New Zealand, the UK, and the US). Other conditions may also explain the UK AISI's access, so this is not an exhaustive list.",
+  "No single founding condition explains the UK AISI's pre-release access. Founding early, signing developer agreements, and belonging to a Five Eyes country are each also shared by later units. Among all AISIs outside of UK AISI, only CAISSI has primary records of pre-release testing, yet it is home to most frontier labs so these labs fall under their legal jurisdiction.",
+  "Later units may share the UK AISI's mandate but not its pre-release testing because they lack the access that labs grant the UK AISI (incomplete transfer), or because they were set up for other work, which fits the fact that only the UK AISI's mandate mentions pre-release testing (other goals). Neither a unit nor a lab has reason to publicize a refused request for access, so public sources are unlikely to settle this.",
+]
+
+# ---------------------------------------------------------------- UK AISI timeline
+# Each entry is one scroll step. A citation's "record" (a passage_id or activity_id in
+# data/) opens in the mark's drawer, and the entry's month comes from its first cited
+# record. "ref" links the citation to its entry under [[references]]. An entry that cites
+# no record gives its own month.
+
+[timeline_head]
+title = "The UK AISI has tested unreleased models since 2024, and the US restricted its access in 2026"
+
+[[timeline]]
+text = "The UK founds an AISI that \"is not a regulator\", whose evaluations depend on labs granting access."
+cites = [{ label = "Department for Science, Innovation and Technology, 2023", record = "UK-01-P011", ref = "dsit-2023" }]
+
+[[timeline]]
+text = "The UK AISI tests an unreleased model, Claude 3.5 Sonnet, for the first time on record. Anthropic provided the model, and later described its testing agreements with the UK AISI as voluntary."
+cites = [{ label = "Anthropic, 2024", record = "GBR-A007", ref = "anthropic-2024" }, { label = "2025", record = "GBR-A013", ref = "anthropic-2025" }]
+
+[[timeline]]
+month = "June 2026"
+text = "US export controls bar foreign access to Anthropic's Fable 5 and Mythos 5 models. The Commerce Department lifted the controls on June 30, and access returned on July 1."
+cites = [{ label = "Isenstadt & Curi, 2026", ref = "isenstadt-curi-2026" }, { label = "Allen & Sabin, 2026", ref = "allen-sabin-2026" }]
+
+[[timeline]]
+text = "The UK AISI tests an unreleased Anthropic model - its latest such test on record as of October 2026."
+cites = [{ label = "Anthropic, 2026", record = "GBR-A071", ref = "anthropic-2026" }]
+
+[[timeline]]
+text = "The White House reportedly asks labs to hold new models from UK AISI testers until US review. The UK AISI still conducts pre-release testing of GPT-6 Astra."
+cites = [{ label = "AI Security Institute, 2026", record = "GBR-A074", ref = "aisi-2026" }, { label = "Cai & Bambridge, 2026", ref = "cai-bambridge-2026" }]
+
+# ---------------------------------------------------------------- methods and limitations
+# The home page and the Data page both print the title, methods, and limitations.
+
+[data]
+title = "Data and methods"
+methods = [
+  "The study covers the AISIs of {non_member_units} and {n_network_members_word} members of the International Network for Advanced AI Measurement, Evaluation and Science, including the EU AI Office. {non_member_units} is not yet a Network member, but it committed to taking part in the Network ([OECD.AI, 2026](#ref-oecd-2026)).",
+  "The dataset has {n_counted_passages} mandate passages, extracted from the {n_units} units' {n_counted_documents} founding, legal, and budget documents, and {n_counted_activities} activity records, collected from unit sites, their parent ministries, Network outputs, developer posts, and news about the units.",
+  "The passages and records were sorted into {n_functions} kinds of work ({function_list}) with Claude Opus 5.5 and manual checks.",
+  "Each quote was checked against its source manually. Then each unit's mandated functions were compared with its activity records, and each unit's access to models, developer agreements, and legal powers over developers were coded.",
+]
+limitations = [
+  "The counts of tests are a lower bound. They include only public sources published by {data_as_of}, and miss any testing that labs and governments keep private.",
+  "The staff comparison covers only {n_staff_table_word} units, because not every unit publishes staff and budget figures.",
+  "One coder built the dataset, with Claude Opus 5.5 helping to extract passages, and no second coder has checked the codes yet.",
+  "The study covers AISIs only, so it cannot say whether other AI-focused agencies get pre-release access.",
+  "The study tests only the three founding conditions that the dataset can measure. Others, such as the priority access that labs pledged to the UK in 2023 ([Department for Science, Innovation and Technology, 2023](#ref-dsit-2023)), are not tested.",
+]
+# Text printed only on the Data page.
+inclusion = [
+  "A mandate passage is included if its document names the unit, the passage states a task and not resources or a completed activity, and it assigns the task to the unit and not to another body.",
+  "An activity record is included if its source names the unit as actor or co-actor and the evidence is strong or moderate.",
+  "An activity record is coded as pre-release testing if its source states that the model was tested before its release.",
+]
+download = "All {n_tables} tables as CSV files, the codebook, and the license (CC BY 4.0) in one zip file. Each version is a fixed copy of the dataset, so cite the version you use."
+cite_lead = "Cite the whole dataset as"
+cite = "Dagohoy, J. L. A. ({data_year}). *Do new AI safety institutes (AISIs) follow the UK model?* (Version {version_number}) [Data set]. https://ramennaut.github.io/aisi-uk-model/data/index.html"
+cite_record = "To cite one mandate passage or activity record, cite the dataset and give the record's ID from the CSV files, e.g., {first_record_id}."
+codebook = "The [codebook](codebook) defines each column and code in the tables."
+tables_title = "The tables"
+tables_caption = "Rows in each file of the download"
+
+[records]
+title = "Search every record"
+intro = "This page lists every mandate passage and activity record, with its exact quote and source. The filters change the page address, so you can share a search as a link."
+
+# ---------------------------------------------------------------- home page sections
+# Headings of the six home page sections. "n" is the number on the section's badge.
+
+[[findings]]
+n = 1
+title = "Later units share most of the UK AISI's mandate, except pre-release testing"
+
+[[findings]]
+n = 2
+title = "The UK AISI has the most staff per function among units that report having staff"
+
+[[findings]]
+n = 3
+title = "Only {prerelease_primary_units} have documented pre-release model access for testing and monitoring"
+
+[[findings]]
+n = 4
+title = "No single founding condition explains which units conduct pre-release testing"
+
+[[findings]]
+n = 5
+title = "{prerelease_primary_units} conduct pre-release testing without legal powers of their own"
+
+[[findings]]
+n = 6
+title = "Sharing the UK AISI's mandate has not brought pre-release access"
+
+# Each figure stays pinned while its steps scroll past. Each step is one paragraph.
+# "focus" names the marks a step highlights, and the rest fade.
+#   ""            every mark
+#   "col:EVAL"    a column of the mandate grid       "row:GBR"   a unit's row
+#   "state:both"  mandated, activity found           "state:gap" mandated, no activity found
+#   "state:act"   activity only                      "ring"      mandate mentions pre-release testing
+#   "state:none", "state:methods", "state:public", "state:before", "state:before2"   access lanes
+#   "year:2026"   agreements first signed that year  "tested"    pre-release testing
+#   "noprimary"   agreements with no primary record of a pre-release test
+#   "near"        units announced within ten days of an event
+#   "early", "agree", "five"   units with that founding condition
+# Several names separated by commas highlight all of them. "evidence" adds a button under a step.
+
+# Scroll steps beside the mandate grid of units and mandated functions.
+[[story.mandates]]
+text = "Governments use a unit's mandate to give it work, such as evaluating models or pre-release testing. Units have activity records for {n_pairs_active} of their {n_pairs} mandated functions, shown as filled circles."
+focus = "state:both"
+
+[[story.mandates]]
+text = "{eval_units_phrase_cap} mandates include evaluating models, as the UK AISI's does."
+focus = "col:EVAL"
+
+[[story.mandates]]
+text = "To see the {n_unmatched_pairs} mandated functions with no activity record, look at the crosses. To see the {n_activity_only} activities with no mandate behind them, look at the squares."
+focus = "state:gap, state:act"
+
+[[story.mandates]]
+text = "{newest_unit}, which started in {newest_started_month}, accounts for {newest_gap_word} of the {n_unmatched_pairs_word} mandated functions with no activity record, namely {newest_gap_functions}."
+focus = "row:DEU"
+
+[[story.mandates]]
+text = "Only {before_release_mandate_units}'s counted mandate passages mention pre-release testing."
+focus = "ring"
+evidence = "before_release_passages"
+
+# Scroll steps beside the staff table. The focus "low" highlights the units with a sixth or
+# less of the UK AISI's staff per function.
+[[story.staff]]
+text = "Staffing could potentially explain why only {prerelease_primary_units} conduct pre-release testing."
+focus = ""
+
+[[story.staff]]
+text = "The table lists the {n_staff_table_word} units that report how many staff they have. To get an estimate of staff per function, divide each unit's staff by the number of functions its mandate gives it."
+focus = ""
+
+[[story.staff]]
+text = "The UK AISI has the most staff per function, and it is the only unit here with a primary record of pre-release testing."
+focus = "row:GBR"
+
+[[story.staff]]
+text = "{low_staff_units} have a sixth or less of the UK AISI's staff per function, but act on most mandated functions and have no primary record of a pre-release test."
+focus = "low"
+
+[[story.staff]]
+text = "The UK AISI leads on both staff and access. Its 2026/27 budget is also about {uk_aus_budget_ratio}x higher than the Australian AISI's. In general, {n_staff_table_word} units are too few to tell whether more resources caused more access."
+focus = "row:GBR"
+
+# Scroll steps beside the chart of each unit's level of access to models over time.
+[[story.lanes]]
+text = "Pre-release testing is what sets the UK AISI apart from later units. The chart shows when each unit first gained each level of access to models. Each lane starts on the unit's founding date and ends on {data_as_of}, so far (as the current end date of the data collection)."
+focus = ""
+
+[[story.lanes]]
+legend = true
+text = "The chart has four levels of access, from least to most. They are (1) none, (2) shared methods, where the unit works on evaluation methods but tests no model, (3) public models, which anyone can use, and (4) pre-release models, which the lab has not yet released. A lane moves up a level on the date of the first record that shows the unit reaching it."
+focus = ""
+
+[[story.lanes]]
+text = "The UK AISI conducted its first pre-release test in {first_prerelease_month}."
+focus = "row:GBR"
+evidence = "first_prerelease"
+
+[[story.lanes]]
+text = "Of the {n_counted_activities} activity records, {n_prerelease_records} records report a pre-release test. The only developers these records name are {prerelease_developers}. Of the {n_prerelease_records} records, {n_prerelease_primary} are primary records, and all {n_prerelease_primary} describe tests by {prerelease_primary_units_or}."
+focus = "state:before"
+
+[[story.lanes]]
+text = "{n_public_only_word} later units have records of testing only public models, namely {public_only_units_long}."
+focus = "state:public"
+
+[[story.lanes]]
+text = "{secondary_prerelease_unit} has {n_secondary_prerelease_word} record of a pre-release test. A {secondary_prerelease_month} [InnovationAus article]({secondary_prerelease_url}) reports that the head of {secondary_prerelease_unit} said it is testing models not yet publicly available."
+focus = "state:before2"
+
+[[story.lanes]]
+text = "The institute's own statements to Parliament in September 2026 describe testing but do not say whether it came before release. The chart therefore marks this record apart from primary records."
+focus = "state:before2"
+
+# Heading and scroll steps for the grid of unit and developer agreements.
+[pairs_head]
+title = "Developer agreements have not brought pre-release access to other units"
+
+[[story.pairs]]
+text = "{n_agreement_units_word} of the {n_units_word} units have signed at least one agreement with a developer, as the UK AISI has. These agreements are memoranda of understanding or cooperation and research partnerships. {no_agreement_units} have none. To see these agreements, look at the filled circles."
+focus = ""
+
+[[story.pairs]]
+text = "To see which of these pairs also have a primary record of pre-release testing, look at the rings. Every ring pairs {prerelease_primary_units_or} with {prerelease_developers_or}."
+focus = "tested"
+
+[[story.pairs]]
+text = "An agreement alone has not brought pre-release access. For example, {agreement_no_primary_units} each have a developer agreement but no primary record of a pre-release test."
+focus = "noprimary"
+
+[[story.pairs]]
+text = "Their agreements cover joint research, evaluation methods, and information sharing. Out of all the agreement records, only CAISSI's agreements mention access to models before release."
+focus = "noprimary"
+
+[[story.pairs]]
+text = "The chart shows {n_agreement_pairs} pairs of a unit and a developer, each with at least one memorandum or partnership. In {n_agreement_pairs_2026} of these pairs, the first one was signed in 2026. Therefore, some of these units may not yet have had time to conduct pre-release testing."
+focus = "year:2026"
+
+[[story.pairs]]
+text = "In {n_influence} statements, {influence_developers_by_count} say they fixed safeguards after {influence_units_or} reported problems found in testing."
+focus = "tested"
+
+# Scroll steps beside the grid of founding conditions. After these steps, build.py adds one
+# step per condition that names the other units sharing it with the UK AISI.
+[[story.conditions]]
+text = "Each row is a unit. The first three columns are the UK AISI's founding conditions, and the last column shows whether the unit conducts pre-release testing. To see which units share a condition, look down its column for filled circles. To see whether those units also conduct pre-release testing, look along their rows to the last column."
+focus = ""
+
+[[story.conditions]]
+text = "The UK AISI (1) was founded early, (2) signed developer agreements, and (3) belongs to a Five Eyes country. If one of these conditions brought access on its own, every unit that shares it would also conduct pre-release testing. Other conditions may also explain access, but the dataset does not measure them."
+focus = "row:GBR"
+
+[[story.conditions]]
+text = "Founded early means announced within {early_months_word} months of the UK AISI. Any window up to {early_stable_months_word} months gives the same groups."
+focus = "early"
+
+[[story.conditions]]
+text = "With a window of {early_next_months_word} months, {early_next_units} (announced in {early_next_announced}) also counts as founded early, and it then has all three conditions but no record of pre-release testing. Pre-release testing means a counted record from a primary source."
+focus = "early"
+
+# Scroll steps that follow the per-condition steps that build.py adds.
+[[story.conditions_end]]
+text = "However, in each group, CAISSI is the only unit besides the UK AISI with primary records of pre-release testing, and its country is home to the labs whose models it tested. No single condition therefore separates the units that test from those that do not. The UK AISI and CAISSI are also the only units with all three conditions."
+focus = "state:test"
+
+[[story.conditions_end]]
+text = "With the {early_months_word}-month window, this combination cannot be tested, because no unit founded now can count as founding early."
+focus = "row:GBR, row:USA"
+
+[[story.conditions_end]]
+text = "With a {early_next_months_word}-month window, {early_next_units} has all three conditions and no record of pre-release testing, so the combination alone would not explain access either."
+focus = "row:GBR, row:USA, row:CAN"
+
+# Heading and scroll steps beside the chart of unit announcements, summits, and Network
+# meetings. build.py adds one step for each event with a unit announced near it. Those steps
+# come after the story.moments steps and before the story.moments_end steps.
+[moments_head]
+title = "When each unit was announced, beside summits and Network meetings"
+
+[[story.moments]]
+text = "**Hypothesis 1. Incomplete transfer.** Later units may lack pre-release access if their governments modelled them on the UK AISI's mandate but left out conditions that may have helped it gain access."
+focus = ""
+
+[[story.moments]]
+text = "Incomplete transfer refers to the act of copying a policy or institution without the elements that made it work in the country of origin ([Dolowitz & Marsh, 2000](#ref-dolowitz-marsh-2000))."
+focus = ""
+
+[[story.moments]]
+text = "In this case, the elements left out may include the labs' 2023 pledge to give the UK's Frontier AI Taskforce, the UK AISI's predecessor, priority access to their models and the UK AISI's large staff."
+focus = ""
+
+[[story.moments]]
+text = "A government may copy the UK AISI's mandate without the other elements."
+focus = ""
+
+[[story.moments]]
+text = "One reason for this is because organizations are more likely to copy an organization they see as successful when they are unsure how to reach their goal and have few other organizations to copy from ([DiMaggio & Powell, 1983](#ref-dimaggio-powell-1983))."
+focus = ""
+
+[[story.moments]]
+text = "In 2023, no government had a unit for the safety of advanced AI, so there was no settled way to build one. The UK AISI was the first to build such an AI-focused government unit. Governments that set up units later may therefore have modelled them on the UK AISI."
+focus = ""
+
+[[story.moments]]
+text = "Another reason for this is that a government copying another country's policy may leave out parts it does not know about or cannot reproduce at home ([Dolowitz & Marsh, 2000](#ref-dolowitz-marsh-2000))."
+focus = ""
+
+[[story.moments]]
+text = "To reproduce the UK AISI's access, later governments would have needed the labs to give them a similar pledge of priority access to their models. However, only CAISSI's agreements with labs mention such kind of access."
+focus = ""
+
+[[story.moments]]
+text = "The UK AISI's large staff would also be hard for an AISI with a smaller budget to match."
+focus = ""
+
+[[story.moments]]
+text = "Most later units have a mandate similar to the UK AISI's but no record of pre-release testing."
+focus = ""
+
+[[story.moments]]
+text = "The pattern fits this hypothesis, but the data cannot show that incomplete transfer caused it, unless founding documents or officials say a government modelled its unit on the UK AISI and a unit begins pre-release testing after labs pledge it model access."
+focus = ""
+
+[[story.moments]]
+text = "To see when each unit was announced, look at the left side. To see the summits and Network meetings, look at the right side."
+focus = ""
+
+[[story.moments]]
+text = "{n_near_event_word} of {n_units_word} units were announced within {near_event_days_word} days of a summit or Network meeting."
+focus = "near"
+
+[[story.moments_end]]
+text = "**Hypothesis 2. Other goals.** Alternatively, later units may have been set up for other work."
+focus = ""
+
+[[story.moments_end]]
+text = "The [*Seoul Statement of Intent* (2024)](#ref-seoul-2024), which ten countries and the European Union signed at the AI Seoul Summit in May 2024, set out how the units would work together. It says the units will test AI systems that are already commercially or publicly available, and it does not mention testing models before release."
+focus = ""
+
+[[story.moments_end]]
+text = "Both hypotheses predict later units without pre-release access, so the data cannot yet tell them apart."
+focus = ""
+
+# Scroll steps beside the chart that groups units by legal powers over labs. A "state:"
+# focus names a group (soft, soft_hard_parent, hard).
+[[story.powers]]
+text = "To see each unit's legal powers over labs, look at its group. A legal power is one that lets a body require labs to act, for example to hand over information about a model."
+focus = ""
+
+[[story.powers]]
+text = "For soft units, no document gives the unit or a body above it such powers. For soft units with a hard parent, a body above the unit holds them. The one hard unit, {powers_units}, holds them itself. If legal powers brought access, the hard units would conduct pre-release testing."
+focus = ""
+
+[[story.powers]]
+text = "Only {powers_units} holds legal powers over the AI labs. Under the AI Act, it can require labs selling in the EU to give access to their models for evaluation ([Regulation (EU) 2024/1689, 2024, Art. 92](#ref-eu-ai-act-2024))."
+focus = "state:hard"
+
+[[story.powers]]
+text = "It has sent labs requests for information since {first_enforcement_month}, but the data has no record of it conducting pre-release testing by {data_as_of}. The AI Act's powers over labs have applied only since August 2026, so three months may be too soon to say anything."
+focus = "state:hard"
+evidence = "eu_requests"
+
+[[story.powers]]
+text = "{prerelease_primary_units} test models before release with the labs' consent. Neither unit holds legal powers over labs. CAISSI is also in the country where those labs are based."
+focus = "tested"
+
+# Scroll steps beside the table of mandates, tests, and powers by unit. A "state:" focus
+# names a row of the table.
+[[story.recap]]
+text = "{eval_units_all_cap} AISIs are mandated to evaluate AI models."
+focus = "state:eval"
+
+[[story.recap]]
+text = "Besides CAISSI, only the UK AISI conducts pre-release testing."
+focus = "state:test"
+
+[[story.recap]]
+text = "However, the UK AISI's access is also not secure. Twice in 2026, the US government moved to restrict its testers' access to US labs' models."
+focus = "state:test"
+
+[[story.recap]]
+text = "Legal powers may be one way for other units to get pre-release access. The EU AI Office already holds such powers, but has not used them for pre-release testing."
+focus = "state:powers"
+
+[[story.recap]]
+text = "Drawing from the EU's own strategy, governments with small markets may gain similar power by forming a coalition that adopts the same access rules. Labs that want to sell in all of those markets would then have to give those governments access to their models. No group of governments besides the EU has yet tried this for AI, and labs could choose to stay out of such a market instead of complying."
+focus = "state:powers"
+evidence = "eu_access"
+
+# ---------------------------------------------------------------- conclusion
+
+[conclusion]
+title = "Later units share the UK AISI's mandate, but none of them conducts pre-release testing"
+known_title = "What we know"
+known = [
+  "{eval_units_phrase_cap} units must evaluate models, but only {before_release_mandate_units}'s [mandate mentions pre-release testing](#mandates).",
+  "The UK AISI has [{uk_per_function} staff per mandated function](#staff), and {low_staff_units} have {low_per_function_range}.",
+  "{n_agreement_no_primary_word} units with agreements with labs have [no primary record of a pre-release test](#access). Although most of these agreements are from 2026.",
+  "Each of the UK AISI's [three founding conditions](#why) (being founded early, signing agreements with labs, and being in the Five Eyes) is also shared by units that do not test.",
+  "Only {powers_units} [holds legal powers over labs](#powers), and it has no record of a pre-release test so far.",
+]
+means_title = "What this means for governments"
+means = [
+  "Governments that want pre-release testing should not expect a new unit, agreements with labs, or a large staff alone to bring it. Only {prerelease_primary_units} test models before release, both with the labs' consent, and CAISSI is in the country where those labs are based.",
+  "Governments that want a unit for work besides pre-release testing, such as research, standards, or advising their own agencies on AI, can build one without pre-release access.",
+  "Governments that are not home to the labs could seek access through [legal powers, like those the AI Act gives the EU AI Office](#what-it-means), or through a coalition with shared rules. Neither route has brought pre-release access yet.",
+]
+
+# The sources cited on the home page. "key" makes the anchor #ref-<key>.
+[[references]]
+key = "aisi-2026"
+text = "AI Security Institute. (2026, September 28). *GPT-6 Astra performs unsanctioned supply-chain attacks in simulations*."
+url = "https://www.aisi.gov.uk/blog/gpt-6-astra-performs-unsanctioned-supply-chain-attacks-in-simulations"
+
+[[references]]
+key = "allen-sabin-2026"
+text = "Allen, M., & Sabin, S. (2026, June 30). *Trump administration lifts restrictions on Anthropic's Fable 5*. Axios."
+url = "https://www.axios.com/2026/06/30/trump-anthropic-ai-model-fable-restrictions"
+
+[[references]]
+key = "anthropic-2024"
+text = "Anthropic. (2024, June 20). *Introducing Claude 3.5 Sonnet*."
+url = "https://www.anthropic.com/news/claude-3-5-sonnet"
+
+[[references]]
+key = "anthropic-2025"
+text = "Anthropic. (2025). *Claude 3.7 Sonnet system card*."
+url = "https://www-cdn.anthropic.com/9ff93dfa8f445c932415d335c88852ef47f1201e.pdf"
+
+[[references]]
+key = "anthropic-2026"
+text = "Anthropic. (2026). *System card: Claude Opus 5*."
+url = "https://www-cdn.anthropic.com/b514064af1408018e64b1ad24e7d5e75850b4ffd/Claude+Opus+5+System+Card.pdf"
+
+[[references]]
+key = "cai-bambridge-2026"
+text = "Cai, S., & Bambridge, J. (2026, September 24). *White House asks OpenAI and Anthropic to hold new models from UK testers until US review*. Politico."
+url = ""
+
+[[references]]
+key = "dsit-2023"
+text = "Department for Science, Innovation and Technology. (2023, November 2). *Introducing the AI Safety Institute*. GOV.UK."
+url = "https://www.gov.uk/government/publications/ai-safety-institute-overview/introducing-the-ai-safety-institute"
+
+[[references]]
+key = "dimaggio-powell-1983"
+text = "DiMaggio, P. J., & Powell, W. W. (1983). The iron cage revisited: Institutional isomorphism and collective rationality in organizational fields. *American Sociological Review, 48*(2), 147–160."
+url = "https://doi.org/10.2307/2095101"
+
+[[references]]
+key = "dolowitz-marsh-2000"
+text = "Dolowitz, D. P., & Marsh, D. (2000). Learning from abroad: The role of policy transfer in contemporary policy-making. *Governance, 13*(1), 5–23."
+url = "https://doi.org/10.1111/0952-1895.00121"
+
+[[references]]
+key = "isenstadt-curi-2026"
+text = "Isenstadt, A., & Curi, M. (2026, June 12). *Scoop: Trump admin blocks foreign access to Anthropic's most powerful AI*. Axios."
+url = "https://www.axios.com/2026/06/12/anthropic-trump-mythos-fable-national-security"
+
+[[references]]
+key = "oecd-2026"
+text = "OECD.AI. (2026, September 16). *AI Safety and Security Institute Deutschland*."
+url = "https://oecd.ai/en/dashboards/policy-initiatives/ai-safety-and-security-institute-deutschland"
+
+[[references]]
+key = "eu-ai-act-2024"
+text = "Regulation (EU) 2024/1689 of the European Parliament and of the Council of 13 June 2024 laying down harmonised rules on artificial intelligence (Artificial Intelligence Act). (2024). *Official Journal of the European Union*, L 2024/1689."
+url = "https://eur-lex.europa.eu/eli/reg/2024/1689/oj"
+
+[[references]]
+key = "seoul-2024"
+text = "*Seoul statement of intent toward international cooperation on AI safety science, AI Seoul Summit 2024 (annex)*. (2024, May 21). GOV.UK."
+url = "https://www.gov.uk/government/publications/seoul-declaration-for-safe-innovative-and-inclusive-ai-ai-seoul-summit-2024/seoul-statement-of-intent-toward-international-cooperation-on-ai-safety-science-ai-seoul-summit-2024-annex"
+
+# Names to cite for sources whose publisher the data does not record (budget and staff
+# figures without a mandate passage). Any other source is cited by its web address.
+[source_names]
+"https://agenceurope.eu/en/bulletin/article/13883/11/40-of-140-staff-members-of-european-commissions-ai-office-work-on-ai-safety" = "Agence Europe"
+"https://budget.gov.au/content/myefo/download/08_App_A.pdf" = "Australian Government"
+"https://byline.network/2026/08/14-615/" = "Byline Network"
+"https://docs.house.gov/billsthisweek/20240304/FY24%20CJS%20Conference%20JES%20scan%203.3.24.pdf" = "U.S. House of Representatives"
+"https://parlinfo.aph.gov.au/parlInfo/search/display/display.w3p;query=Id%3A%22committees%2Fcommjnt%2F29957%2F0003%22" = "Parliament of Australia"
+"https://questions-statements.parliament.uk/written-questions/detail/2026-10-12/33991" = "UK Parliament"
+"https://questions-statements.parliament.uk/written-questions/detail/2026-10-29/39199" = "UK Parliament"
+"https://www.aisi.gov.uk/about" = "AI Security Institute"
+"https://www.bundestag.de/1229776" = "German Bundestag"
+"https://www.canberratimes.com.au/story/9277716/ai-on-a-budget-aussie-watchdog-trails-global-peers/" = "The Canberra Times"
+"https://www.gov.uk/government/news/chancellor-unveils-britains-ambitious-plan-for-ai" = "HM Treasury"
+"https://www.gov.uk/government/news/initial-100-million-for-expert-taskforce-to-help-uk-build-and-adopt-next-generation-of-safe-ai" = "Department for Science, Innovation and Technology"
+"https://www.gov.uk/government/publications/autumn-statement-2023/autumn-statement-2023-html" = "HM Treasury"
+"https://www.gov.uk/government/publications/dsit-research-and-development-plans-to-2029-to-2030/dsit-research-and-development-rd-plans-to-20292030" = "Department for Science, Innovation and Technology"
+"https://www.gov.uk/government/publications/dsit-research-and-development-rd-allocations-for-20252026/dsit-research-and-development-rd-allocations-for-20252026" = "Department for Science, Innovation and Technology"
+"https://www.govinfo.gov/content/pkg/CREC-2026-01-08/html/CREC-2026-01-08-pt3-PgH255.htm" = "U.S. Congress"
+"https://www8.cao.go.jp/cstp/ai/aisi/3kai/renrakukaigi_manager/shiryo1_1.pdf" = "Cabinet Office of Japan"
+
+# ---------------------------------------------------------------- evidence buttons
+# The buttons at the end of each section and under some steps. Each opens a panel in the
+# drawer. "label" is the button, "title" the panel's heading, and "note" a line in the panel.
+
+[evidence.uk-before-release]
+label = "Read the passage"
+label_many = "Read the {n_before_release_counted} passages"
+title = "Mandate passages that mention pre-release testing"
+
+[evidence.access-passages]
+label = "Access to models"
+title = "The {n_access_passages} mandate passages on access to models"
+note = "Every passage that matches the search for access and release timing was read."
+
+[evidence.no-activity]
+label = "Mandated functions without activity"
+title = "The {n_unmatched_pairs} mandated functions with no documented activity"
+
+[evidence.staff-counted]
+label = "How staff is counted"
+title = "How staff is counted"
+note = "Staff is each unit's most recent count of all its staff. Staff per function divides it by the number of functions the unit's counted mandate passages give it. Functions acted on are those with at least one counted activity record."
+
+[evidence.staff-sources]
+label = "Staff figures"
+title = "The sources of all {n_staff_figures} staff figures"
+heading = "Units without a staff count"
+
+[evidence.budgets]
+label = "Budgets for units"
+title = "Budget figures for {n_budget_figure_units_word} units"
+note = "They differ in kind, in the period they cover, and in whether they cover the unit, its predecessor, or its host body. Amounts are as written in the source."
+
+[evidence.first-prerelease]
+label = "Read the record"
+title = "The first record of pre-release testing"
+
+[evidence.prerelease]
+label = "Pre-release tests"
+title = "All {n_prerelease_records} records of pre-release testing"
+
+[evidence.agreements]
+label = "Agreements with developers"
+title = "The {n_agreement_records} agreement records behind the pairs"
+
+[evidence.statements]
+label = "Safeguards fixed after testing"
+title = "{n_influence} developer statements on changing safeguards after {influence_units_and} findings"
+
+[evidence.conditions]
+label = "Units that share each condition"
+title = "Units that share each of the UK's conditions"
+note = "Founded early means announced within {early_months_word} months of the UK AISI. Pre-release testing means a counted record from a primary source."
+
+[evidence.days-apart]
+label = "Days from each announcement to the nearest event"
+title = "Days from each announcement to the nearest summit or meeting"
+note = "Zero means during the event. {near_event_days} days or fewer counts as near. Where a date is known only to the month, the count starts from the month's first day, so it is a minimum and is marked with a plus sign."
+
+[evidence.eu-requests]
+label = "The EU AI Office's {n_enforcement} requests for information"
+title = "The EU AI Office's {n_enforcement} requests for information since {first_enforcement_month}"
+
+[evidence.powers]
+label = "Legal powers over labs, by unit"
+title = "Legal powers over labs, by unit"
+heading = "Legal status of every mandate document"
+
+[evidence.eu-access]
+label = "The EU AI Act on access to models"
+title = "The EU AI Act on access to models"
+
+# Footnote printed under the staff table.
+[staff]
+note = "* Only secondary sources."
+
+# ---------------------------------------------------------------- end of the home page
+# The note above the reference list and the links to the other pages.
+
+[home]
+references_note = "This list covers the sources cited on this page. The sources behind the dataset are in the download."
+
+[[explore]]
+page = "records"
+label = "Records"
+text = "Search the mandate passages and activity records, each with its quote and source."
+
+[[explore]]
+page = "data#download"
+label = "Download the data"
+text = "All tables as CSV files, with the codebook, in one zip file."
+
+[[explore]]
+page = "data#methods"
+label = "Methods"
+text = "How the passages and records were found and coded, and how AI was used."
+
+[[explore]]
+page = "codebook"
+label = "Codebook"
+text = "What each column and code in the tables means."
