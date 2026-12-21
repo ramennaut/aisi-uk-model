@@ -106,7 +106,6 @@ limitations = [
   "The staff comparison covers {n_staff_table_word} units, the ones that publish staff and budget figures.",
   "A single coder built the dataset, with Claude Opus 5.5 helping to extract passages. A second coder has not yet checked the codes.",
   "This study looks at AISIs only. Other AI-focused agencies may also get pre-release access without showing up in this data.",
-  "The study tests only the three founding conditions that the dataset can measure. Others, such as the priority access that labs pledged to the UK in 2023 ([Department for Science, Innovation and Technology, 2023](#ref-dsit-2023)), are not tested.",
 ]
 # Text printed only on the Data page.
 inclusion = [
