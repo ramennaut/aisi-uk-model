@@ -102,10 +102,10 @@ methods = [
   "Each quote was checked against its source manually. Then each unit's mandated functions were compared with its activity records, and each unit's access to models, developer agreements, and legal powers over developers were coded.",
 ]
 limitations = [
-  "The records of model testing may be incomplete, since they come from public sources up to {data_as_of}, and labs and governments may keep some testing private.",
-  "The staff comparison covers {n_staff_table_word} units, the ones that publish staff and budget figures.",
-  "A single coder built the dataset, with Claude Opus 5.5 helping to extract passages. A second coder has not yet checked the codes.",
-  "This study looks at AISIs only. Other AI-focused agencies may also get pre-release access without showing up in this data.",
+  "Records reviewed are limited to public sources published as of {data_as_of}. Many of the involved actors may have done private activities that our dataset might not have captured.",
+  "Only 1 person coded the dataset with the help of Claude Opus 5.5 to extract passages.",
+  "The study only looks at AISIs. Other AI-focused agencies were not part of the study, except for the EU AI Office which is part of the International Network for Advanced AI Measurement, Evaluation and Science.",
+  "This study only tested for three founding conditions of the UK AISI. Perhaps other conditions may explain the phenomena being studied, but this is not yet covered.",
 ]
 # Text printed only on the Data page.
 inclusion = [
