@@ -102,10 +102,10 @@ methods = [
   "Each quote was checked against its source manually. Then each unit's mandated functions were compared with its activity records, and each unit's access to models, developer agreements, and legal powers over developers were coded.",
 ]
 limitations = [
-  "The counts of tests are a lower bound. They include only public sources published by {data_as_of}, and miss any testing that labs and governments keep private.",
-  "The staff comparison covers only {n_staff_table_word} units, because not every unit publishes staff and budget figures.",
-  "One coder built the dataset, with Claude Opus 5.5 helping to extract passages, and no second coder has checked the codes yet.",
-  "The study covers AISIs only, so it cannot say whether other AI-focused agencies get pre-release access.",
+  "The records of model testing may be incomplete, since they come from public sources up to {data_as_of}, and labs and governments may keep some testing private.",
+  "The staff comparison covers {n_staff_table_word} units, the ones that publish staff and budget figures.",
+  "A single coder built the dataset, with Claude Opus 5.5 helping to extract passages. A second coder has not yet checked the codes.",
+  "This study looks at AISIs only. Other AI-focused agencies may also get pre-release access without showing up in this data.",
   "The study tests only the three founding conditions that the dataset can measure. Others, such as the priority access that labs pledged to the UK in 2023 ([Department for Science, Innovation and Technology, 2023](#ref-dsit-2023)), are not tested.",
 ]
 # Text printed only on the Data page.
