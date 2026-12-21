@@ -428,11 +428,10 @@ known = [
   "Each of the UK AISI's [three founding conditions](#why) (being founded early, signing agreements with labs, and being in the Five Eyes) is also shared by units that do not test.",
   "Only {powers_units} [holds legal powers over labs](#powers), and it has no record of a pre-release test so far.",
 ]
-means_title = "What this means for governments"
+means_title = "What this means for governments that plan to build an AISI"
 means = [
-  "Governments that want pre-release testing should not expect a new unit, agreements with labs, or a large staff alone to bring it. Only {prerelease_primary_units} test models before release, both with the labs' consent, and CAISSI is in the country where those labs are based.",
-  "Governments that want a unit for work besides pre-release testing, such as research, standards, or advising their own agencies on AI, can build one without pre-release access.",
-  "Governments that are not home to the labs could seek access through [legal powers, like those the AI Act gives the EU AI Office](#what-it-means), or through a coalition with shared rules. Neither route has brought pre-release access yet.",
+  "There are many possible motivations for building an AISI. However, if governments plan to build AISIs mainly to negotiate pre-release testing, this is not a secured function across AISIs, as only {prerelease_primary_units} have tested models before release as of October 31, 2026. Still, many AISIs already conduct evaluations of released models and more context-specific research, support international and local cooperation, and set and maintain standards within their own jurisdictions. These activities may still be worth doing, depending on the goal of the AISI.",
+  "As a caveat, governments can still seek pre-release testing access through [legal powers like the EU AI Office's](#what-it-means), or through a joint coalition effort alongside other states (at least in pursuit of similar evaluation standards). Yet neither route has given pre-release access to any AISI in practice, although it may be possible in theory.",
 ]
 
 # The sources cited on the home page. "key" makes the anchor #ref-<key>.
